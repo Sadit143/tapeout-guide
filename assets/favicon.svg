@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TapeOut guide">
+  <rect width="64" height="64" rx="12" fill="#07080b"/>
+  <rect x="6" y="6" width="52" height="52" rx="8" fill="#10161f" stroke="#3dff9a" stroke-width="1.5"/>
+  <path d="M16 22h10v6H16zM16 36h10v6H16z" fill="none" stroke="#e8b86d" stroke-width="1.6"/>
+  <path d="M26 25h6c8 0 14 4.5 14 11s-6 11-14 11h-6" fill="none" stroke="#3dff9a" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="48" cy="36" r="2.2" fill="#3dff9a"/>
+  <path d="M48 16v8M48 48v-8M16 16v6M16 48v-6" stroke="#3dff9a" stroke-width="1.2" opacity=".7"/>
+</svg>
