@@ -3,25 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TapeOut, explained — unofficial community guide</title>
+  <title data-i18n="meta.title">TapeOut, explained — unofficial community guide</title>
   <meta name="description" content="An unofficial community guide to the TapeOut protocol: what it is, how circuits work, the BEM token, how to participate, and the main risks. Not financial advice. Always verify on tapeout.net.">
   <meta name="author" content="Sazid">
   <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#07080b">
   <meta property="og:title" content="TapeOut, explained — unofficial community guide">
-  <meta property="og:description" content="A plain-English guide to TapeOut: on-chain circuits, products, the BEM token, participation steps, and risks. By Sazid. Always verify on tapeout.net.">
+  <meta property="og:description" content="A plain-English guide to TapeOut: on-chain circuits, a NAND playground, live BEM supply, a fake-token checker and the main risks. By Sazid. Always verify on tapeout.net.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TapeOut, explained — unofficial community guide">
-  <meta name="twitter:description" content="A plain-English guide to TapeOut: on-chain circuits, the BEM token, participation steps, and risks. Always verify on tapeout.net.">
+  <meta name="twitter:description" content="A plain-English guide to TapeOut: circuits, NAND playground, live BEM supply, token checker, risks. Always verify on tapeout.net.">
   <meta name="twitter:image" content="assets/og.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/nft/tct1-1.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;650;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var q = location.search;
+      if (/[?&]static\b/.test(q)) d.classList.add('static');
+      if (/[?&]nointro\b/.test(q) || /[?&]static\b/.test(q)) d.classList.add('no-intro');
+      try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduce'); } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
+  <!--
+    Intro artwork: real NFT avatars from the "TapeCode-Test1" (TCT1) ERC-721 collection on X Layer.
+    Contract: 0x0e91460D6823C711643e650A9a4C0cc21DE41614
+    Images (resized copies saved in assets/nft/): 
+      https://nft.taperelay.com/tct1/img/8bc4959e32b51a842b96f00291eab62ed1976ca1bedf2ed07b044ffc821e3136.png  (#1)
+      https://nft.taperelay.com/tct1/img/57d2bf75874d3d8047722aa47e11cdbb30419ce326a5eb2ac7f504d3c25138fc.png  (#2)
+      https://nft.taperelay.com/tct1/img/6f8da8978601119c33ac0924715e4337ec9bad025fd5b8afecd3b5f1410db9fe.png  (#7)
+    Not our art; belongs to its creators. See assets/nft/SOURCES.txt.
+  -->
+  <div id="intro" class="intro" role="dialog" aria-label="TapeOut intro" aria-hidden="true">
+    <div class="intro-grid"></div>
+    <div class="intro-stage">
+      <div class="intro-cards">
+        <figure class="ic ic1"><img src="assets/nft/tct1-1.webp" width="360" height="360" alt="TapeCode-Test1 NFT #1" decoding="async"></figure>
+        <figure class="ic ic2"><img src="assets/nft/tct1-2.webp" width="360" height="360" alt="TapeCode-Test1 NFT #2" decoding="async"></figure>
+        <figure class="ic ic3"><img src="assets/nft/tct1-7.webp" width="360" height="360" alt="TapeCode-Test1 NFT #7" decoding="async"></figure>
+      </div>
+      <svg class="intro-traces" viewBox="0 0 300 80" aria-hidden="true">
+        <path class="tr tr1" d="M50 0 V26 H150 V56"/>
+        <path class="tr tr2" d="M150 0 V56"/>
+        <path class="tr tr3" d="M250 0 V26 H150"/>
+        <circle class="tn tn1" cx="50" cy="26" r="3"/>
+        <circle class="tn tn2" cx="250" cy="26" r="3"/>
+      </svg>
+      <div class="intro-chip" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="12" fill="#0c1117" stroke="#3dff9a" stroke-width="2"/><path d="M14 22h12v6H14zM14 36h12v6H14z" fill="none" stroke="#e8b86d" stroke-width="2"/><path d="M26 25h6c9 0 15 4.5 15 11s-6 11-15 11h-6" fill="none" stroke="#3dff9a" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <h2 class="intro-title">TapeOut</h2>
+      <p class="intro-cap" data-i18n="intro.cap">Unofficial community guide</p>
+      <p class="intro-credit" data-i18n="intro.credit">NFT art: TapeCode-Test1 collection</p>
+    </div>
+    <button type="button" class="intro-skip" data-i18n="intro.skip">Skip</button>
+  </div>
+
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="#top">
@@ -30,34 +76,43 @@
           <path d="M16 22h10v6H16zM16 36h10v6H16z" fill="none" stroke="#e8b86d" stroke-width="1.8"/>
           <path d="M26 25h6c8 0 14 4.5 14 11s-6 11-14 11h-6" fill="none" stroke="#3dff9a" stroke-width="2.4" stroke-linecap="round"/>
         </svg>
-        <span>TapeOut guide<small>Unofficial</small></span>
+        <span><span data-i18n="brand.name">TapeOut guide</span><small data-i18n="brand.sub">Unofficial</small></span>
       </a>
-      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#products">Products</a></li>
-        <li><a href="#chains">Chains</a></li>
-        <li><a href="#bem">BEM</a></li>
-        <li><a href="#participate">Participate</a></li>
-        <li><a href="#timeline">Timeline</a></li>
-        <li><a href="#safety">Safety</a></li>
-        <li><a href="#risks">Risks</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#links">Links</a></li>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#playground" data-i18n="nav.playground">Playground</a></li>
+        <li><a href="#products" data-i18n="nav.products">Products</a></li>
+        <li><a href="#chains" data-i18n="nav.chains">Chains</a></li>
+        <li><a href="#bem" data-i18n="nav.bem">BEM</a></li>
+        <li><a href="#live" data-i18n="nav.live">Live</a></li>
+        <li><a href="#participate" data-i18n="nav.participate">Participate</a></li>
+        <li><a href="#timeline" data-i18n="nav.timeline">Timeline</a></li>
+        <li><a href="#safety" data-i18n="nav.safety">Safety</a></li>
+        <li><a href="#risks" data-i18n="nav.risks">Risks</a></li>
+        <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        <li><a href="#links" data-i18n="nav.links">Links</a></li>
       </ul>
+      <div class="nav-tools">
+        <div class="lang" role="group" aria-label="Language" data-i18n-aria="lang.label">
+          <button type="button" data-lang="en" lang="en">EN</button>
+          <button type="button" data-lang="bn" lang="bn">বাংলা</button>
+          <button type="button" data-lang="zh" lang="zh">中文</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-label="Open menu" data-i18n-aria="nav.menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <div class="wrap hero">
       <div>
-        <p class="kicker">Unofficial community guide</p>
-        <h1>TapeOut, explained</h1>
-        <p class="lede">A live protocol that lets a blockchain carry verifiable digital circuits — tools of production, not just tokens.</p>
-        <p class="disclaimer">This page is an unofficial community guide by Sazid. It is not financial advice, and it is not published by the TapeOut team. Always check contracts, docs, and announcements on <a href="https://tapeout.net/" rel="noopener">tapeout.net</a> before you sign anything.</p>
+        <p class="kicker" data-i18n="hero.kicker">Unofficial community guide</p>
+        <h1 data-i18n="hero.h1">TapeOut, explained</h1>
+        <p class="lede" data-i18n="hero.lede">A live protocol that lets a blockchain carry verifiable digital circuits — tools of production, not just tokens.</p>
+        <p class="disclaimer" data-i18n-html="hero.disc">This page is an unofficial community guide by Sazid. It is not financial advice, and it is not published by the TapeOut team. Always check contracts, docs, and announcements on <a href="https://tapeout.net/" rel="noopener">tapeout.net</a> before you sign anything.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#about">Start with the basics</a>
-          <a class="btn" href="#safety">Read safety first</a>
+          <a class="btn btn-primary" href="#about" data-i18n="hero.btn1">Start with the basics</a>
+          <a class="btn" href="#safety" data-i18n="hero.btn2">Read safety first</a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -86,376 +141,280 @@
         <div class="section-head">
           <span class="idx">01</span>
           <div>
-            <h2>What is TapeOut?</h2>
-            <p class="sub">A short map of the idea, without the marketing fog.</p>
+            <h2 data-i18n="about.h">What is TapeOut?</h2>
+            <p class="sub" data-i18n="about.sub">A short map of the idea, without the marketing fog.</p>
           </div>
         </div>
         <div class="prose stack">
-          <p>TapeOut Protocol is an open-source project for putting digital logic on a blockchain. In a browser canvas you wire basic gates into a circuit, simulate it locally for free, then press <strong>Tape Out</strong>. At that moment the design is written on chain.</p>
-          <p>The name comes from the semiconductor industry. A <strong>tape-out</strong> is the step where a finished chip design is sent to the fab to be etched into silicon. Here, the “etching” happens on chain: the transistors you used are burned, and a circuit is born as an NFT whose gate-level netlist anyone can inspect and call.</p>
+          <p data-i18n-html="about.p1">TapeOut Protocol is an open-source project for putting digital logic on a blockchain. In a browser canvas you wire basic gates into a circuit, simulate it locally for free, then press <strong>Tape Out</strong>. At that moment the design is written on chain.</p>
+          <p data-i18n-html="about.p2">The name comes from the semiconductor industry. A <strong>tape-out</strong> is the step where a finished chip design is sent to the fab to be etched into silicon. Here, the “etching” happens on chain: the transistors you used are burned, and a circuit is born as an NFT whose gate-level netlist anyone can inspect and call.</p>
         </div>
         <div class="fact-row">
-          <div class="fact">
-            <b>NAND and LATCH</b>
-            <span>The two primitive parts. NAND is a logic gate; LATCH holds one bit of memory. Together they are issued as ERC-1155 tokens the project calls transistors.</span>
-          </div>
-          <div class="fact green">
-            <b>Circuit NFT</b>
-            <span>A taped-out design is an ERC-721 NFT. The logic is stored as on-chain data — a netlist of which gate connects to which — and can be evaluated without giving the circuit power to write your state.</span>
-          </div>
-          <div class="fact">
-            <b>Behemoth</b>
-            <span>The founder’s manifesto describes Behemoth (巨兽) as a first on-chain 4-bit processor built to the scale of the 1971 Intel 4004, about 2,300 transistors.</span>
+          <div class="fact"><b data-i18n="about.f1.b">NAND and LATCH</b><span data-i18n="about.f1.s">The two primitive parts. NAND is a logic gate; LATCH holds one bit of memory. Together they are issued as ERC-1155 tokens the project calls transistors.</span></div>
+          <div class="fact green"><b data-i18n="about.f2.b">Circuit NFT</b><span data-i18n="about.f2.s">A taped-out design is an ERC-721 NFT. The logic is stored as on-chain data — a netlist of which gate connects to which — and can be evaluated without giving the circuit power to write your state.</span></div>
+          <div class="fact"><b data-i18n="about.f3.b">Behemoth</b><span data-i18n="about.f3.s">The founder’s manifesto describes Behemoth (巨兽) as a first on-chain 4-bit processor built to the scale of the 1971 Intel 4004, about 2,300 transistors.</span></div>
+        </div>
+        <p class="source" data-i18n-html="about.src">Sources: <a href="https://tapeout.net/">tapeout.net</a>, <a href="https://tapeout.net/TapeOut-Protocol.pdf">TapeOut-Protocol.pdf</a></p>
+      </div>
+    </section>
+
+    <section id="playground">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="idx">02</span>
+          <div>
+            <h2 data-i18n="pg.h">NAND playground</h2>
+            <p class="sub" data-i18n="pg.sub">Every digital circuit can be built from NAND gates. Tap an input circle to flip it between 0 and 1 and watch the outputs change.</p>
           </div>
         </div>
-        <p class="source">Sources: <a href="https://tapeout.net/">tapeout.net</a>, <a href="https://tapeout.net/TapeOut-Protocol.pdf">TapeOut-Protocol.pdf</a></p>
+        <div class="pg" id="pg">
+          <div class="pg-tabs" role="tablist" aria-label="Circuit presets" data-i18n-aria="pg.presets">
+            <button type="button" role="tab" data-preset="not" data-i18n="pg.preset.not">NOT</button>
+            <button type="button" role="tab" data-preset="and" data-i18n="pg.preset.and">AND</button>
+            <button type="button" role="tab" data-preset="or" data-i18n="pg.preset.or">OR</button>
+            <button type="button" role="tab" data-preset="xor" data-i18n="pg.preset.xor">XOR</button>
+            <button type="button" role="tab" data-preset="half" data-i18n="pg.preset.half">Half adder</button>
+            <button type="button" role="tab" data-preset="latch" data-i18n="pg.preset.latch">SR latch</button>
+          </div>
+          <div class="pg-main">
+            <div class="pg-diagram">
+              <svg id="pg-svg" viewBox="0 0 520 260" role="img" aria-label="NAND circuit diagram"></svg>
+              <p class="pg-hint" data-i18n="pg.hint">Tap a circle on the left to flip it. Lit wires carry 1; dim wires carry 0.</p>
+            </div>
+            <div class="pg-side">
+              <div class="pg-meta"><span data-i18n="pg.gates">NAND gates</span><b id="pg-count">0</b></div>
+              <p class="pg-desc" id="pg-desc"></p>
+              <p class="pg-tip" id="pg-tip"></p>
+              <h3 class="pg-th" data-i18n="pg.table">Truth table</h3>
+              <div class="pg-tablewrap"><table class="pg-table" id="pg-table"></table></div>
+              <p class="pg-cur" data-i18n="pg.current">Current row is highlighted.</p>
+              <button type="button" class="btn pg-reset" id="pg-reset" data-i18n="pg.reset">Reset inputs</button>
+            </div>
+          </div>
+          <h3 class="pg-link-h" data-i18n="pg.link.h">How this maps to TapeOut</h3>
+          <div class="cards tri">
+            <article class="card"><h3 data-i18n="pg.link1.b">NAND = a transistor token</h3><p data-i18n="pg.link1.s">In TapeOut the NAND gate is issued as an ERC-1155 “transistor”. Taping out burns the transistors a design uses, so the gate counts above are what a design would consume.</p></article>
+            <article class="card"><h3 data-i18n="pg.link2.b">LATCH = built-in memory</h3><p data-i18n="pg.link2.s">TapeOut gives you a dedicated LATCH part. Per the official viewer rules, it outputs the bit it remembered from the previous tick and stores its input at the end of each tick. The SR latch here is the textbook NAND-feedback version of the same idea.</p></article>
+            <article class="card"><h3 data-i18n="pg.link3.b">A teaching toy, not the real canvas</h3><p data-i18n="pg.link3.s">This playground runs entirely in your browser and sends nothing on chain. To design real circuits use the official canvas at tapeout.net.</p></article>
+          </div>
+          <p class="source" data-i18n-html="pg.src">Sources: <a href="https://tapeout.net/whitepaper">tapeout.net/whitepaper</a> (NAND, LATCH, half adder = 5 transistors), <a href="https://nft.taperelay.com/tct1/view/">nft.taperelay.com viewer</a> (tick rules for LATCH).</p>
+        </div>
       </div>
     </section>
 
     <section id="products">
       <div class="wrap">
         <div class="section-head">
-          <span class="idx">02</span>
-          <div>
-            <h2>Products and surfaces</h2>
-            <p class="sub">What exists today, and what is still early.</p>
-          </div>
+          <span class="idx">03</span>
+          <div><h2 data-i18n="prod.h">Products and surfaces</h2><p class="sub" data-i18n="prod.sub">What exists today, and what is still early.</p></div>
         </div>
         <div class="cards">
-          <article class="card">
-            <div class="tag">Live</div>
-            <h3>Canvas and Tape Out</h3>
-            <p>Design on the official canvas at tapeout.net. Experimenting in the browser costs nothing. Taping out is an on-chain action: transistors are burned and a circuit NFT is minted. That step uses a wallet and real funds, and it cannot be undone.</p>
-          </article>
-          <article class="card">
-            <div class="tag">Live</div>
-            <h3>Processors</h3>
-            <p>Anyone can call the factory contract and deploy their own on-chain processor, then issue transistors. When other people mint those transistors, mint revenue goes to the creator, subject to protocol fees set at creation.</p>
-          </article>
-          <article class="card">
-            <div class="tag">Live</div>
-            <h3>Proof of Design mining</h3>
-            <p>BEM is emitted through Proof of Design (PoD). You design a working circuit for a published task, deploy the netlist, and tape out a mining circuit. The official mining page says mining does not require buying BEM, that transactions are irreversible, and that early liquidity can be shallow.</p>
-          </article>
-          <article class="card">
-            <div class="tag">Live</div>
-            <h3>DeWEB</h3>
-            <p>A layer for publishing websites and application frontends so files can be read from the chain and checked against on-chain hashes. Official materials present this as a way to verify that the page you see matches what was registered on chain.</p>
-          </article>
-          <article class="card">
-            <div class="tag">Alpha</div>
-            <h3>TapeRelay</h3>
-            <p>A decentralized file-storage and end-to-end encrypted messaging network meant to extend DeWEB beyond web pages. The official TapeRelay site describes it as being in a test period (alpha). During that period, official nodes on X Layer are operated by the TapeOut team.</p>
-          </article>
-          <article class="card">
-            <div class="tag">Apps</div>
-            <h3>TapeTape</h3>
-            <p>An official example encrypted communication app built on DeWEB and TapeRelay. Official and founder posts have announced Android and Mac versions. Official X has said iOS is coming. Download only from the official site linked below.</p>
-          </article>
+          <article class="card"><div class="tag" data-i18n="tag.live">Live</div><h3 data-i18n="prod.canvas.h">Canvas and Tape Out</h3><p data-i18n="prod.canvas.p">Design on the official canvas at tapeout.net. Experimenting in the browser costs nothing. Taping out is an on-chain action: transistors are burned and a circuit NFT is minted. That step uses a wallet and real funds, and it cannot be undone.</p></article>
+          <article class="card"><div class="tag" data-i18n="tag.live">Live</div><h3 data-i18n="prod.proc.h">Processors</h3><p data-i18n="prod.proc.p">Anyone can call the factory contract and deploy their own on-chain processor, then issue transistors. When other people mint those transistors, mint revenue goes to the creator, subject to protocol fees set at creation.</p></article>
+          <article class="card"><div class="tag" data-i18n="tag.live">Live</div><h3 data-i18n="prod.pod.h">Proof of Design mining</h3><p data-i18n="prod.pod.p">BEM is emitted through Proof of Design (PoD). You design a working circuit for a published task, deploy the netlist, and tape out a mining circuit. The official mining page says mining does not require buying BEM, that transactions are irreversible, and that early liquidity can be shallow.</p></article>
+          <article class="card"><div class="tag" data-i18n="tag.live">Live</div><h3 data-i18n="prod.deweb.h">DeWEB</h3><p data-i18n="prod.deweb.p">A layer for publishing websites and application frontends so files can be read from the chain and checked against on-chain hashes. Official materials present this as a way to verify that the page you see matches what was registered on chain.</p></article>
+          <article class="card"><div class="tag" data-i18n="tag.alpha">Alpha</div><h3 data-i18n="prod.relay.h">TapeRelay</h3><p data-i18n="prod.relay.p">A decentralized file-storage and end-to-end encrypted messaging network meant to extend DeWEB beyond web pages. The official TapeRelay site describes it as being in a test period (alpha). During that period, official nodes on X Layer are operated by the TapeOut team.</p></article>
+          <article class="card"><div class="tag" data-i18n="tag.apps">Apps</div><h3 data-i18n="prod.tape.h">TapeTape</h3><p data-i18n="prod.tape.p">An official example encrypted communication app built on DeWEB and TapeRelay. Official and founder posts have announced Android and Mac versions. Official X has said iOS is coming. Download only from the official site linked below.</p></article>
         </div>
-        <p class="source">Sources: <a href="https://tapeout.net/">tapeout.net</a>, <a href="https://www.tapeout.net/pod/">PoD page</a>, <a href="https://www.taperelay.com/">taperelay.com</a>, <a href="https://tapetape.org">tapetape.org</a>, <a href="https://x.com/TapeOutWorld">@TapeOutWorld</a>, <a href="https://x.com/Blonskr">@Blonskr</a></p>
+        <p class="source" data-i18n-html="prod.src">Sources: <a href="https://tapeout.net/">tapeout.net</a>, <a href="https://www.tapeout.net/pod/">PoD page</a>, <a href="https://www.taperelay.com/">taperelay.com</a>, <a href="https://tapetape.org">tapetape.org</a>, <a href="https://x.com/TapeOutWorld">@TapeOutWorld</a>, <a href="https://x.com/Blonskr">@Blonskr</a></p>
       </div>
     </section>
 
     <section id="chains">
       <div class="wrap">
         <div class="section-head">
-          <span class="idx">03</span>
-          <div>
-            <h2>Chains and bridge</h2>
-            <p class="sub">Where the protocol runs, and how BEM moves.</p>
-          </div>
+          <span class="idx">04</span>
+          <div><h2 data-i18n="chain.h">Chains and bridge</h2><p class="sub" data-i18n="chain.sub">Where the protocol runs, and how BEM moves.</p></div>
         </div>
         <div class="cards tri">
-          <article class="card">
-            <div class="tag">Main</div>
-            <h3>BNB Chain</h3>
-            <p>The primary deployment. The official canvas, transistor minting, circuit tape-outs, and BEM mining are described as running here with real mainnet funds.</p>
-          </article>
-          <article class="card">
-            <div class="tag">Also live</div>
-            <h3>X Layer</h3>
-            <p>The protocol is also deployed on X Layer (the OKX-associated chain). Official pages describe a 1:1 BEM transfer between BNB Chain and X Layer.</p>
-          </article>
-          <article class="card">
-            <div class="tag">Also live</div>
-            <h3>Base</h3>
-            <p>Processor contracts have also been deployed on Base. Public reporting of an October 22, 2026 freeze described processors on BNB Chain, X Layer, and Base.</p>
-          </article>
+          <article class="card"><div class="tag" data-i18n="tag.main">Main</div><h3 data-i18n="chain.bnb.h">BNB Chain</h3><p data-i18n="chain.bnb.p">The primary deployment. The official canvas, transistor minting, circuit tape-outs, and BEM mining are described as running here with real mainnet funds.</p></article>
+          <article class="card"><div class="tag" data-i18n="tag.also">Also live</div><h3 data-i18n="chain.xl.h">X Layer</h3><p data-i18n="chain.xl.p">The protocol is also deployed on X Layer (the OKX-associated chain). Official pages describe a 1:1 BEM transfer between BNB Chain and X Layer.</p></article>
+          <article class="card"><div class="tag" data-i18n="tag.also">Also live</div><h3 data-i18n="chain.base.h">Base</h3><p data-i18n="chain.base.p">Processor contracts have also been deployed on Base. Public reporting of an October 22, 2026 freeze described processors on BNB Chain, X Layer, and Base.</p></article>
         </div>
-        <p class="note">The official site says BEM can be moved 1:1 between BNB Chain and X Layer. Before you bridge anything, confirm you are using the official bridge entry on tapeout.net — not a look-alike site or a token that merely reuses the name.</p>
-        <p class="source">Sources: <a href="https://www.tapeout.net/">tapeout.net</a>, <a href="https://www.kucoin.com/news/insight/BNB/6adaef37c31ba8000732a5f7">KuCoin recap of the Oct 22, 2026 freeze</a></p>
+        <p class="note" data-i18n="chain.note">The official site says BEM can be moved 1:1 between BNB Chain and X Layer. Before you bridge anything, confirm you are using the official bridge entry on tapeout.net — not a look-alike site or a token that merely reuses the name.</p>
+        <p class="source" data-i18n-html="chain.src">Sources: <a href="https://www.tapeout.net/">tapeout.net</a>, <a href="https://www.kucoin.com/news/insight/BNB/6adaef37c31ba8000732a5f7">KuCoin recap of the Oct 22, 2026 freeze</a></p>
       </div>
     </section>
 
     <section id="bem">
       <div class="wrap">
         <div class="section-head">
-          <span class="idx">04</span>
-          <div>
-            <h2>The BEM token</h2>
-            <p class="sub">Official ticker is BEM — not “TapeOut.” This page does not show a live price.</p>
-          </div>
+          <span class="idx">05</span>
+          <div><h2 data-i18n="bem.h">The BEM token</h2><p class="sub" data-i18n="bem.sub">Official ticker is BEM — not “TapeOut.” This page does not show a live price.</p></div>
         </div>
         <div class="token-box">
           <dl class="token-meta">
-            <div>
-              <dt>Max supply</dt>
-              <dd>21,000,000</dd>
-            </div>
-            <div>
-              <dt>Decimals</dt>
-              <dd>8</dd>
-            </div>
-            <div>
-              <dt>Issuance</dt>
-              <dd>Halving about every 4 years</dd>
-            </div>
-            <div>
-              <dt>Minter</dt>
-              <dd>Only the PodMining contract</dd>
-            </div>
-            <div>
-              <dt>Launch claim</dt>
-              <dd>Fair launch, no pre-mine or team allocation, according to official and listing pages</dd>
-            </div>
-            <div>
-              <dt>Spot listing</dt>
-              <dd>KCEX listed BEM/USDT on Sept 14, 2026, from 11:30 UTC</dd>
-            </div>
-            <div>
-              <dt>DEX</dt>
-              <dd>Official PoD page also points to PancakeSwap V3</dd>
-            </div>
-            <div>
-              <dt>Chain</dt>
-              <dd>BNB Smart Chain (BEP-20), with a 1:1 path to X Layer</dd>
-            </div>
+            <div><dt data-i18n="bem.k1">Max supply</dt><dd data-i18n="bem.v1">21,000,000</dd></div>
+            <div><dt data-i18n="bem.k2">Decimals</dt><dd data-i18n="bem.v2">8</dd></div>
+            <div><dt data-i18n="bem.k3">Issuance</dt><dd data-i18n="bem.v3">Halving about every 4 years</dd></div>
+            <div><dt data-i18n="bem.k4">Minter</dt><dd data-i18n="bem.v4">Only the PodMining contract</dd></div>
+            <div><dt data-i18n="bem.k5">Launch claim</dt><dd data-i18n="bem.v5">Fair launch, no pre-mine or team allocation, according to official and listing pages</dd></div>
+            <div><dt data-i18n="bem.k6">Spot listing</dt><dd data-i18n="bem.v6">KCEX listed BEM/USDT on Sept 14, 2026, from 11:30 UTC</dd></div>
+            <div><dt data-i18n="bem.k7">DEX</dt><dd data-i18n="bem.v7">Official PoD page also points to PancakeSwap V3</dd></div>
+            <div><dt data-i18n="bem.k8">Chain</dt><dd data-i18n="bem.v8">BNB Smart Chain (BEP-20), with a 1:1 path to X Layer</dd></div>
           </dl>
           <div class="contract">
-            <span class="label">Official BEM contract on BNB Chain</span>
-            <code class="addr" id="bem-address">0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695A</code>
-            <button class="copy-btn" id="copy-contract" type="button">Copy</button>
+            <span class="label" data-i18n="bem.contract">Official BEM contract on BNB Chain</span>
+            <code class="addr" id="bem-address" translate="no">0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695A</code>
+            <button class="copy-btn" id="copy-contract" type="button" data-i18n="copy">Copy</button>
           </div>
         </div>
-        <p class="note">The official mining page warns that early liquidity is shallow and price swings can be extreme. Mining, according to that page, does not require buying the token. Treat “fair launch” and “no team allocation” as claims from official and listing materials, not as something this guide independently audited.</p>
-        <p class="source">Sources: <a href="https://www.tapeout.net/pod/">tapeout.net/pod</a>, <a href="https://www.kcex.com/support/articles/43234799831156">KCEX listing notice</a>, <a href="https://www.theblock.co/price/bem">The Block token page</a></p>
+        <p class="note" data-i18n="bem.note">The official mining page warns that early liquidity is shallow and price swings can be extreme. Mining, according to that page, does not require buying the token. Treat “fair launch” and “no team allocation” as claims from official and listing materials, not as something this guide independently audited.</p>
+        <p class="source" data-i18n-html="bem.src">Sources: <a href="https://www.tapeout.net/pod/">tapeout.net/pod</a>, <a href="https://www.kcex.com/support/articles/43234799831156">KCEX listing notice</a>, <a href="https://www.theblock.co/price/bem">The Block token page</a></p>
+      </div>
+    </section>
+
+    <section id="live">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="idx">06</span>
+          <div><h2 data-i18n="live.h">Live on-chain stats</h2><p class="sub" data-i18n="live.sub">Read straight from public BNB Chain nodes in your browser — no wallet, no account, no price.</p></div>
+        </div>
+        <div class="live" id="live-box" data-state="loading">
+          <div class="live-grid">
+            <div class="stat stat-wide">
+              <span class="stat-k" data-i18n="live.supply">BEM total supply</span>
+              <b class="stat-v" id="live-supply">—</b>
+              <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="live-bar"><i id="live-fill"></i></div>
+              <span class="stat-s"><b id="live-pct">—</b> <span data-i18n="live.pct">of the cap minted so far</span> · <span data-i18n="live.ofmax">of 21,000,000 max</span></span>
+            </div>
+            <div class="stat">
+              <span class="stat-k" data-i18n="live.block">Latest BNB Chain block</span>
+              <b class="stat-v" id="live-block">—</b>
+            </div>
+            <div class="stat">
+              <span class="stat-k" data-i18n="live.updated">Last updated</span>
+              <b class="stat-v stat-sm" id="live-time">—</b>
+              <span class="stat-s"><span data-i18n="live.rpc">Read via</span>: <span id="live-rpc" translate="no">—</span></span>
+            </div>
+          </div>
+          <p class="live-ident"><span data-i18n="live.ident">Contract identity read on chain</span>: <code id="live-ident" translate="no">—</code></p>
+          <p class="live-msg" id="live-msg" role="status" aria-live="polite" data-i18n="live.loading">Reading from the chain…</p>
+          <button type="button" class="btn" id="live-refresh" data-i18n="live.refresh">Refresh</button>
+        </div>
+        <p class="note" data-i18n="live.note">These numbers come from totalSupply() on the official BEM contract and the chain’s latest block, queried from public RPC nodes. They are not an official TapeOut dashboard and may differ slightly from other sites because the chain keeps moving.</p>
+        <p class="source" data-i18n-html="live.src">Contract on BscScan: <a href="https://bscscan.com/token/0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695A">0x5ce0…695A</a> · Official PoD page: <a href="https://www.tapeout.net/pod/">tapeout.net/pod</a></p>
       </div>
     </section>
 
     <section id="participate">
       <div class="wrap">
         <div class="section-head">
-          <span class="idx">05</span>
-          <div>
-            <h2>How to participate</h2>
-            <p class="sub">Step by step, from free design to on-chain actions. None of this is a promise of income.</p>
-          </div>
+          <span class="idx">07</span>
+          <div><h2 data-i18n="part.h">How to participate</h2><p class="sub" data-i18n="part.sub">Step by step, from free design to on-chain actions. None of this is a promise of income.</p></div>
         </div>
         <div class="steps">
-          <div class="step">
-            <div class="step-num">01</div>
-            <div>
-              <h3>Design for free on the canvas</h3>
-              <p>Open the official site and use the processor canvas. Drag NAND and LATCH parts, wire them, and simulate in the browser. Official docs say this local experimentation costs nothing and does not need a transaction until you tape out.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">02</div>
-            <div>
-              <h3>Tape out a circuit</h3>
-              <p>When you are satisfied, you can tape out. That burns the transistors used in the design and mints a circuit NFT with the netlist on chain. You will need a wallet, and you will pay gas plus the cost of the transistors. The official site treats this as irreversible.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">03</div>
-            <div>
-              <h3>Create a processor (optional)</h3>
-              <p>You can deploy your own processor through the factory, set a transistor supply and mint price, and earn when others mint. Read the fee split and contract permissions before you sign. Protocol v2.0 is still in development and has not been deployed; the factory remains upgradeable.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">04</div>
-            <div>
-              <h3>Proof of Design mining</h3>
-              <p>On the official PoD page, pick a published task, design a correct circuit, and tape out a mining circuit (often using transistors from processors such as Behemoth or TapeOut). Claiming rewards is a signed transaction; unclaimed rewards follow the current circuit owner. The official page separates a read-only wallet connection from irreversible signed actions such as arm, start, and claim.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">05</div>
-            <div>
-              <h3>Transistor airdrop pools — with a bot warning</h3>
-              <p>The official site has a transistor airdrop contract (not a BEM social-media quest). Creators can put transistors into a pool; any address may claim each pool once, first come, first served, until it is empty. The contract charges no fees, has no owner, and is described as not upgradeable. Official text is blunt: a claim is cheap on BSC, so valuable pools are usually drained by bots within seconds — do not expect to win one by hand. The creator can also cancel a pool at any time. Project names can be duplicated, so do not trust a name alone.</p>
-            </div>
-          </div>
+          <div class="step"><div class="step-num">01</div><div><h3 data-i18n="part.s1.h">Design for free on the canvas</h3><p data-i18n="part.s1.p">Open the official site and use the processor canvas. Drag NAND and LATCH parts, wire them, and simulate in the browser. Official docs say this local experimentation costs nothing and does not need a transaction until you tape out.</p></div></div>
+          <div class="step"><div class="step-num">02</div><div><h3 data-i18n="part.s2.h">Tape out a circuit</h3><p data-i18n="part.s2.p">When you are satisfied, you can tape out. That burns the transistors used in the design and mints a circuit NFT with the netlist on chain. You will need a wallet, and you will pay gas plus the cost of the transistors. The official site treats this as irreversible.</p></div></div>
+          <div class="step"><div class="step-num">03</div><div><h3 data-i18n="part.s3.h">Create a processor (optional)</h3><p data-i18n="part.s3.p">You can deploy your own processor through the factory, set a transistor supply and mint price, and earn when others mint. Read the fee split and contract permissions before you sign. Protocol v2.0 is still in development and has not been deployed; the factory remains upgradeable.</p></div></div>
+          <div class="step"><div class="step-num">04</div><div><h3 data-i18n="part.s4.h">Proof of Design mining</h3><p data-i18n="part.s4.p">On the official PoD page, pick a published task, design a correct circuit, and tape out a mining circuit (often using transistors from processors such as Behemoth or TapeOut). Claiming rewards is a signed transaction; unclaimed rewards follow the current circuit owner. The official page separates a read-only wallet connection from irreversible signed actions such as arm, start, and claim.</p></div></div>
+          <div class="step"><div class="step-num">05</div><div><h3 data-i18n="part.s5.h">Transistor airdrop pools — with a bot warning</h3><p data-i18n="part.s5.p">The official site has a transistor airdrop contract (not a BEM social-media quest). Creators can put transistors into a pool; any address may claim each pool once, first come, first served, until it is empty. The contract charges no fees, has no owner, and is described as not upgradeable. Official text is blunt: a claim is cheap on BSC, so valuable pools are usually drained by bots within seconds — do not expect to win one by hand. The creator can also cancel a pool at any time. Project names can be duplicated, so do not trust a name alone.</p></div></div>
         </div>
-        <p class="note">Connect a wallet only on official URLs you typed yourself. Nobody from this guide, and no official page we reviewed, should ever ask for your seed phrase. If a stranger offers to “build your miner” or “claim for you” in a direct message, treat it as a scam pattern already documented around this ecosystem.</p>
-        <p class="source">Sources: <a href="https://tapeout.net/">tapeout.net</a>, <a href="https://www.tapeout.net/pod/">PoD page</a>, <a href="https://tapeout.net/old/#airdrop">official transistor airdrop page</a></p>
+        <p class="note" data-i18n="part.note">Connect a wallet only on official URLs you typed yourself. Nobody from this guide, and no official page we reviewed, should ever ask for your seed phrase. If a stranger offers to “build your miner” or “claim for you” in a direct message, treat it as a scam pattern already documented around this ecosystem.</p>
+        <p class="source" data-i18n-html="part.src">Sources: <a href="https://tapeout.net/">tapeout.net</a>, <a href="https://www.tapeout.net/pod/">PoD page</a>, <a href="https://tapeout.net/old/#airdrop">official transistor airdrop page</a></p>
       </div>
     </section>
 
     <section id="timeline">
       <div class="wrap">
         <div class="section-head">
-          <span class="idx">06</span>
-          <div>
-            <h2>Timeline of key dates</h2>
-            <p class="sub">Only dates that were found in primary or clearly attributed sources. Times from those sources are shown in UTC when the source used UTC.</p>
-          </div>
+          <span class="idx">08</span>
+          <div><h2 data-i18n="tl.h">Timeline of key dates</h2><p class="sub" data-i18n="tl.sub">Only dates that were found in primary or clearly attributed sources. Times from those sources are shown in UTC when the source used UTC.</p></div>
         </div>
         <div class="timeline">
-          <div class="t-item">
-            <div class="t-date">11 Jun 2024</div>
-            <div>
-              <h3>Founder account appears</h3>
-              <p>The X account @Blonskr was created on 11 June 2024, 08:44 UTC. This is the founder account later linked from official materials. Identity behind the handle is not independently verified here.</p>
-            </div>
-          </div>
-          <div class="t-item">
-            <div class="t-date">14 Sep 2026</div>
-            <div>
-              <h3>KCEX lists BEM, and PodMining is sealed</h3>
-              <p>KCEX announced a BEM/USDT spot listing, with trading from 14 September 2026, 11:30 UTC. A community safety guide, based on on-chain reads, dates the PodMining seal (owner set to the zero address after a 48-hour timelock) to execution on 14 September 2026. Official materials also state that only the sealed mining contract can mint BEM.</p>
-            </div>
-          </div>
-          <div class="t-item">
-            <div class="t-date">19 Sep 2026</div>
-            <div>
-              <h3>Official project X account created</h3>
-              <p>@TapeOutWorld was created on 19 September 2026, 17:20 UTC. The profile links to tapeout.net and is business-verified. The official website itself does not link out to social accounts, so important announcements should still be checked against tapeout.net and @Blonskr.</p>
-            </div>
-          </div>
-          <div class="t-item">
-            <div class="t-date">16 Oct – 7 Dec 2026</div>
-            <div>
-              <h3>X Layer TapeOut Accelerate</h3>
-              <p>X Layer published a TapeOut Accelerate program, 16 October 2026 through 7 December 2026, 23:59 UTC, with a 100,000 USDT prize pool for builders using TapeOut on X Layer. That is a hackathon, not an investment in the protocol.</p>
-            </div>
-          </div>
-          <div class="t-item">
-            <div class="t-date">22 Oct 2026</div>
-            <div>
-              <h3>Deployed processor beacons renounced</h3>
-              <p>Public reporting describes an official action on 22 October 2026: administrative control of already-deployed processor contracts on BNB Chain, X Layer, and Base was given up by renouncing the beacons. The same reporting, and the official site, still describe the factory contract as upgradeable.</p>
-            </div>
-          </div>
-          <div class="t-item">
-            <div class="t-date">18 Nov 2026</div>
-            <div>
-              <h3>TapeRelay launch posts</h3>
-              <p>@TapeOutWorld posted about the launch of TapeRelay, describing it as extending DeWEB with file storage and messaging. The TapeRelay site still labels the network as alpha / test period.</p>
-            </div>
-          </div>
-          <div class="t-item">
-            <div class="t-date">26 Nov – 1 Dec 2026</div>
-            <div>
-              <h3>TapeTape Android and Mac</h3>
-              <p>Official X said TapeTape was available on Android, with iOS coming (26 November 2026). On 1 December 2026, @Blonskr announced a Mac version, later quoted by the official account, pointing to tapetape.org.</p>
-            </div>
-          </div>
+          <div class="t-item"><div class="t-date" data-i18n="tl.d1">11 Jun 2024</div><div><h3 data-i18n="tl.h1">Founder account appears</h3><p data-i18n="tl.p1">The X account @Blonskr was created on 11 June 2024, 08:44 UTC. This is the founder account later linked from official materials. Identity behind the handle is not independently verified here.</p></div></div>
+          <div class="t-item"><div class="t-date" data-i18n="tl.d2">14 Sep 2026</div><div><h3 data-i18n="tl.h2">KCEX lists BEM, and PodMining is sealed</h3><p data-i18n="tl.p2">KCEX announced a BEM/USDT spot listing, with trading from 14 September 2026, 11:30 UTC. A community safety guide, based on on-chain reads, dates the PodMining seal (owner set to the zero address after a 48-hour timelock) to execution on 14 September 2026. Official materials also state that only the sealed mining contract can mint BEM.</p></div></div>
+          <div class="t-item"><div class="t-date" data-i18n="tl.d3">19 Sep 2026</div><div><h3 data-i18n="tl.h3">Official project X account created</h3><p data-i18n="tl.p3">@TapeOutWorld was created on 19 September 2026, 17:20 UTC. The profile links to tapeout.net and is business-verified. The official website itself does not link out to social accounts, so important announcements should still be checked against tapeout.net and @Blonskr.</p></div></div>
+          <div class="t-item"><div class="t-date" data-i18n="tl.d4">16 Oct – 7 Dec 2026</div><div><h3 data-i18n="tl.h4">X Layer TapeOut Accelerate</h3><p data-i18n="tl.p4">X Layer published a TapeOut Accelerate program, 16 October 2026 through 7 December 2026, 23:59 UTC, with a 100,000 USDT prize pool for builders using TapeOut on X Layer. That is a hackathon, not an investment in the protocol.</p></div></div>
+          <div class="t-item"><div class="t-date" data-i18n="tl.d5">22 Oct 2026</div><div><h3 data-i18n="tl.h5">Deployed processor beacons renounced</h3><p data-i18n="tl.p5">Public reporting describes an official action on 22 October 2026: administrative control of already-deployed processor contracts on BNB Chain, X Layer, and Base was given up by renouncing the beacons. The same reporting, and the official site, still describe the factory contract as upgradeable.</p></div></div>
+          <div class="t-item"><div class="t-date" data-i18n="tl.d6">18 Nov 2026</div><div><h3 data-i18n="tl.h6">TapeRelay launch posts</h3><p data-i18n="tl.p6">@TapeOutWorld posted about the launch of TapeRelay, describing it as extending DeWEB with file storage and messaging. The TapeRelay site still labels the network as alpha / test period.</p></div></div>
+          <div class="t-item"><div class="t-date" data-i18n="tl.d7">26 Nov – 1 Dec 2026</div><div><h3 data-i18n="tl.h7">TapeTape Android and Mac</h3><p data-i18n="tl.p7">Official X said TapeTape was available on Android, with iOS coming (26 November 2026). On 1 December 2026, @Blonskr announced a Mac version, later quoted by the official account, pointing to tapetape.org.</p></div></div>
         </div>
-        <p class="source">Sources: X account metadata for @Blonskr and @TapeOutWorld; <a href="https://www.kcex.com/support/articles/43234799831156">KCEX listing</a>; <a href="https://tapeout.link/guide/safety">community safety guide on the PodMining seal</a>; <a href="https://web3.okx.com/xlayer/build-x-series">X Layer Build X page</a>; <a href="https://www.kucoin.com/news/insight/BNB/6adaef37c31ba8000732a5f7">KuCoin recap of the 22 Oct freeze</a>; official X posts.</p>
+        <p class="source" data-i18n-html="tl.src">Sources: X account metadata for @Blonskr and @TapeOutWorld; <a href="https://www.kcex.com/support/articles/43234799831156">KCEX listing</a>; <a href="https://tapeout.link/guide/safety">community safety guide on the PodMining seal</a>; <a href="https://web3.okx.com/xlayer/build-x-series">X Layer Build X page</a>; <a href="https://www.kucoin.com/news/insight/BNB/6adaef37c31ba8000732a5f7">KuCoin recap of the 22 Oct freeze</a>; official X posts.</p>
       </div>
     </section>
 
     <section id="safety">
       <div class="wrap">
         <div class="section-head">
-          <span class="idx">07</span>
-          <div>
-            <h2>Fake tokens and scam safety</h2>
-            <p class="sub">The ecosystem already has copycats. A familiar name is not proof of anything.</p>
-          </div>
+          <span class="idx">09</span>
+          <div><h2 data-i18n="safe.h">Fake tokens and scam safety</h2><p class="sub" data-i18n="safe.sub">The ecosystem already has copycats. A familiar name is not proof of anything.</p></div>
         </div>
         <div class="split">
+          <article class="card warn-card"><h3 data-i18n="safe.c1.h">Copycat tokens</h3><p data-i18n-html="safe.c1.p">The only official token covered in official docs is <strong>BEM</strong> at the BNB Chain address above. Community safety pages flag unrelated tickers that reuse the project’s name, including TAPEOUTX on X Layer, a $TapeOut token, and other “TapeOut” tickers on BNB Chain. If the contract is not <code>0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695A</code>, it is not the official BEM token described here.</p></article>
           <article class="card warn-card">
-            <h3>Copycat tokens</h3>
-            <p>The only official token covered in official docs is <strong>BEM</strong> at the BNB Chain address above. Community safety pages flag unrelated tickers that reuse the project’s name, including TAPEOUTX on X Layer, a $TapeOut token, and other “TapeOut” tickers on BNB Chain. If the contract is not <code>0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695A</code>, it is not the official BEM token described here.</p>
-          </article>
-          <article class="card warn-card">
-            <h3>Common scam patterns</h3>
+            <h3 data-i18n="safe.c2.h">Common scam patterns</h3>
             <ul class="list">
-              <li>Never share a seed phrase or private key. No official page we reviewed needs it.</li>
-              <li>Ignore direct messages that offer to design your miner, claim for you, or ask you to “send first.”</li>
-              <li>Do not trust fake websites, fake support, or fake airdrop pages. Type tapeout.net yourself.</li>
-              <li>Revoke unlimited token or NFT approvals when you no longer need a third-party tool.</li>
-              <li>On-chain transactions are irreversible. If you cannot read a signature, stop.</li>
+              <li data-i18n="safe.c2.l1">Never share a seed phrase or private key. No official page we reviewed needs it.</li>
+              <li data-i18n="safe.c2.l2">Ignore direct messages that offer to design your miner, claim for you, or ask you to “send first.”</li>
+              <li data-i18n="safe.c2.l3">Do not trust fake websites, fake support, or fake airdrop pages. Type tapeout.net yourself.</li>
+              <li data-i18n="safe.c2.l4">Revoke unlimited token or NFT approvals when you no longer need a third-party tool.</li>
+              <li data-i18n="safe.c2.l5">On-chain transactions are irreversible. If you cannot read a signature, stop.</li>
             </ul>
           </article>
         </div>
-        <p class="source">Sources: <a href="https://tapeout.link/guide/safety">TapeOut beginner safety guide</a>, official PoD warning on contract addresses, official transistor airdrop notes on name duplication.</p>
+        <p class="source" data-i18n-html="safe.src">Sources: <a href="https://tapeout.link/guide/safety">TapeOut beginner safety guide</a>, official PoD warning on contract addresses, official transistor airdrop notes on name duplication.</p>
+
+        <div class="checker" id="checker">
+          <h3 data-i18n="chk.h">Fake token checker</h3>
+          <p data-i18n="chk.p">Paste a BNB Chain token address to see whether it is the official BEM contract. This runs in your browser; it never asks you to connect a wallet.</p>
+          <form id="chk-form" autocomplete="off" novalidate>
+            <label for="chk-input" class="chk-label" data-i18n="chk.label">Token contract address</label>
+            <div class="chk-row">
+              <input id="chk-input" class="chk-input" type="text" inputmode="text" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="0x… (42 characters)" data-i18n-ph="chk.ph" translate="no">
+              <button type="submit" class="copy-btn" data-i18n="chk.btn">Check address</button>
+              <button type="button" class="btn chk-clear" id="chk-clear" data-i18n="chk.clear">Clear</button>
+            </div>
+          </form>
+          <div class="chk-result" id="chk-result" role="status" aria-live="polite" data-state="idle"></div>
+          <h4 class="chk-exh" data-i18n="chk.ex.h">Name-alike examples (not BEM)</h4>
+          <ul class="chk-ex">
+            <li>
+              <div><code class="addr" translate="no">0xb8e8c5fc8aa497599eaa8520b017630c5ca73ef1</code></div>
+              <p data-i18n="chk.ex.1">A BNB Chain token that reads on chain as name “TapeOutWorld”, symbol “TapeOut”. Seen on ApeSpace’s market page. Not BEM.</p>
+              <button type="button" class="btn chk-try" data-addr="0xb8e8c5fc8aa497599eaa8520b017630c5ca73ef1" data-i18n="chk.try">Check this one</button>
+            </li>
+            <li><p data-i18n="chk.ex.2">TAPEOUTX on X Layer — same-name token flagged as unrelated by the community safety guide (address not listed here).</p></li>
+            <li><p data-i18n="chk.ex.3">$TapeOut on flap.sh — a meme coin that says it is unrelated to the developer, per the same guide (address not listed here).</p></li>
+          </ul>
+          <p class="source" data-i18n="chk.xlayer">This checker only knows the BNB Chain BEM contract. An address on X Layer or another chain will show as “not official” here; confirm it on tapeout.net instead.</p>
+          <p class="source" data-i18n-html="chk.src">Sources: <a href="https://apespace.io/bsc/0xb8e8c5fc8aa497599eaa8520b017630c5ca73ef1">ApeSpace page</a> (name read via on-chain call), <a href="https://tapeout.link/guide/safety">community safety guide</a>.</p>
+        </div>
       </div>
     </section>
 
     <section id="risks">
       <div class="wrap">
         <div class="section-head">
-          <span class="idx">08</span>
-          <div>
-            <h2>Risks, stated plainly</h2>
-            <p class="sub">A real protocol can still be a poor or dangerous place to put money.</p>
-          </div>
+          <span class="idx">10</span>
+          <div><h2 data-i18n="risk.h">Risks, stated plainly</h2><p class="sub" data-i18n="risk.sub">A real protocol can still be a poor or dangerous place to put money.</p></div>
         </div>
         <div class="cards">
-          <article class="card">
-            <h3>Anonymous founder</h3>
-            <p>The founder is known publicly as @Blonskr, a pseudonymous handle. The bio has described the person as a student-age coder; media reports have given a specific age. Neither the legal identity nor the age is independently verified on this page. There is no clearly disclosed legal entity on the official site.</p>
-          </article>
-          <article class="card">
-            <h3>Upgradeable factory, 3/5 multisig</h3>
-            <p>The official legal notice says protocol v2.0 is still being developed and has not been deployed, so the factory contract remains upgradeable. Those upgrade permissions are held by a 3/5 multisig wallet, described as intended only for new versions and security fixes. Some other contracts, including PodMining, have been reported as sealed. “Some contracts are sealed” is not the same as “every contract is frozen.”</p>
-          </article>
-          <article class="card">
-            <h3>No professional audit found</h3>
-            <p>This guide did not find a published professional security audit of the full protocol by a named audit firm. Independent community monitors exist; that is not the same thing as a formal audit. Lack of a public audit is a risk, not proof of a bug.</p>
-          </article>
-          <article class="card">
-            <h3>Thin liquidity and economic pressure</h3>
-            <p>The official mining page itself warns that early liquidity is shallow and volatility may be extreme. Outside commentators have also argued that mining emissions can create sell pressure if there is not enough outside demand. This page does not forecast price or returns.</p>
-          </article>
+          <article class="card"><h3 data-i18n="risk.1.h">Anonymous founder</h3><p data-i18n="risk.1.p">The founder is known publicly as @Blonskr, a pseudonymous handle. The bio has described the person as a student-age coder; media reports have given a specific age. Neither the legal identity nor the age is independently verified on this page. There is no clearly disclosed legal entity on the official site.</p></article>
+          <article class="card"><h3 data-i18n="risk.2.h">Upgradeable factory, 3/5 multisig</h3><p data-i18n="risk.2.p">The official legal notice says protocol v2.0 is still being developed and has not been deployed, so the factory contract remains upgradeable. Those upgrade permissions are held by a 3/5 multisig wallet, described as intended only for new versions and security fixes. Some other contracts, including PodMining, have been reported as sealed. “Some contracts are sealed” is not the same as “every contract is frozen.”</p></article>
+          <article class="card"><h3 data-i18n="risk.3.h">No professional audit found</h3><p data-i18n="risk.3.p">This guide did not find a published professional security audit of the full protocol by a named audit firm. Independent community monitors exist; that is not the same thing as a formal audit. Lack of a public audit is a risk, not proof of a bug.</p></article>
+          <article class="card"><h3 data-i18n="risk.4.h">Thin liquidity and economic pressure</h3><p data-i18n="risk.4.p">The official mining page itself warns that early liquidity is shallow and volatility may be extreme. Outside commentators have also argued that mining emissions can create sell pressure if there is not enough outside demand. This page does not forecast price or returns.</p></article>
         </div>
-        <p class="source">Sources: <a href="https://www.tapeout.net/">official legal notice on tapeout.net</a>, <a href="https://www.tapeout.net/pod/">PoD liquidity warning</a>, founder profile on X, public commentary summarized in community safety writing.</p>
+        <p class="source" data-i18n-html="risk.src">Sources: <a href="https://www.tapeout.net/">official legal notice on tapeout.net</a>, <a href="https://www.tapeout.net/pod/">PoD liquidity warning</a>, founder profile on X, public commentary summarized in community safety writing.</p>
       </div>
     </section>
 
     <section id="faq">
       <div class="wrap">
         <div class="section-head">
-          <span class="idx">09</span>
-          <div>
-            <h2>FAQ</h2>
-            <p class="sub">Short answers to the questions people usually ask first.</p>
-          </div>
+          <span class="idx">11</span>
+          <div><h2 data-i18n="faq.h">FAQ</h2><p class="sub" data-i18n="faq.sub">Short answers to the questions people usually ask first.</p></div>
         </div>
         <div class="faq">
-          <details>
-            <summary>Is this an official TapeOut website?</summary>
-            <p>No. This is an unofficial community guide by Sazid. The official site is tapeout.net. If anything here disagrees with that site or with an on-chain contract, trust the official site and the chain.</p>
-          </details>
-          <details>
-            <summary>Is TapeOut just another airdrop farm?</summary>
-            <p>No. There is a transistor airdrop contract on the official site, but those pools give out circuit components, not a “follow and retweet for BEM” campaign. Official text warns that valuable pools are typically drained by bots in seconds.</p>
-          </details>
-          <details>
-            <summary>Do I have to buy BEM to try the protocol?</summary>
-            <p>The official PoD page says mining does not require buying tokens. You will still need gas, and taping out consumes transistors that must be minted or acquired. Buying or selling BEM is a separate market decision with its own risk.</p>
-          </details>
-          <details>
-            <summary>What is the official token contract?</summary>
-            <p>BEM on BNB Chain: 0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695A. Tickers named TapeOut, TAPEOUTX, or similar are not this token unless they use that exact address.</p>
-          </details>
-          <details>
-            <summary>Can the team still change the contracts?</summary>
-            <p>Some contracts have been sealed, including the mining contract according to official and community on-chain reads. The official site still says the factory is upgradeable under a 3/5 multisig because v2.0 is not deployed yet. Always re-read the live legal notice and the contracts themselves.</p>
-          </details>
-          <details>
-            <summary>Where should I download TapeTape?</summary>
-            <p>Use tapetape.org, as cited in official and founder posts. Do not install a look-alike app from a search ad, a message, or an unofficial storefront.</p>
-          </details>
-          <details>
-            <summary>Does this guide tell me to invest?</summary>
-            <p>No. Nothing here is financial advice, a recommendation to buy BEM, or a promise of mining income. On-chain actions spend real money and cannot be reversed.</p>
-          </details>
+          <details><summary data-i18n="faq.q1">Is this an official TapeOut website?</summary><p data-i18n="faq.a1">No. This is an unofficial community guide by Sazid. The official site is tapeout.net. If anything here disagrees with that site or with an on-chain contract, trust the official site and the chain.</p></details>
+          <details><summary data-i18n="faq.q2">Is TapeOut just another airdrop farm?</summary><p data-i18n="faq.a2">No. There is a transistor airdrop contract on the official site, but those pools give out circuit components, not a “follow and retweet for BEM” campaign. Official text warns that valuable pools are typically drained by bots in seconds.</p></details>
+          <details><summary data-i18n="faq.q3">Do I have to buy BEM to try the protocol?</summary><p data-i18n="faq.a3">The official PoD page says mining does not require buying tokens. You will still need gas, and taping out consumes transistors that must be minted or acquired. Buying or selling BEM is a separate market decision with its own risk.</p></details>
+          <details><summary data-i18n="faq.q4">What is the official token contract?</summary><p data-i18n="faq.a4">BEM on BNB Chain: 0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695A. Tickers named TapeOut, TAPEOUTX, or similar are not this token unless they use that exact address.</p></details>
+          <details><summary data-i18n="faq.q5">Can the team still change the contracts?</summary><p data-i18n="faq.a5">Some contracts have been sealed, including the mining contract according to official and community on-chain reads. The official site still says the factory is upgradeable under a 3/5 multisig because v2.0 is not deployed yet. Always re-read the live legal notice and the contracts themselves.</p></details>
+          <details><summary data-i18n="faq.q6">Where should I download TapeTape?</summary><p data-i18n="faq.a6">Use tapetape.org, as cited in official and founder posts. Do not install a look-alike app from a search ad, a message, or an unofficial storefront.</p></details>
+          <details><summary data-i18n="faq.q7">Does this guide tell me to invest?</summary><p data-i18n="faq.a7">No. Nothing here is financial advice, a recommendation to buy BEM, or a promise of mining income. On-chain actions spend real money and cannot be reversed.</p></details>
+          <details><summary data-i18n="faq.q8">Is the NAND playground the real TapeOut canvas?</summary><p data-i18n="faq.a8">No. It is a small teaching toy that shows how NAND gates combine. It does not connect to any chain and does not produce a real netlist. Use the official canvas on tapeout.net to design real circuits.</p></details>
+          <details><summary data-i18n="faq.q9">Where do the live numbers come from?</summary><p data-i18n="faq.a9">Your browser asks public BNB Chain nodes for totalSupply() on the official BEM contract and for the latest block. Nothing goes through this site, and no wallet is used. If every node is unreachable the section simply says so.</p></details>
         </div>
       </div>
     </section>
@@ -463,21 +422,18 @@
     <section id="links">
       <div class="wrap">
         <div class="section-head">
-          <span class="idx">10</span>
-          <div>
-            <h2>Official links</h2>
-            <p class="sub">Type these yourself. Bookmark the official domain rather than trusting a search result or a chat link.</p>
-          </div>
+          <span class="idx">12</span>
+          <div><h2 data-i18n="links.h">Official links</h2><p class="sub" data-i18n="links.sub">Type these yourself. Bookmark the official domain rather than trusting a search result or a chat link.</p></div>
         </div>
         <div class="link-grid">
-          <a href="https://tapeout.net/" rel="noopener"><strong>Official site</strong><span>tapeout.net</span></a>
-          <a href="https://tapeout.net/TapeOut-Protocol.pdf" rel="noopener"><strong>Whitepaper / manifesto PDF</strong><span>tapeout.net/TapeOut-Protocol.pdf</span></a>
-          <a href="https://www.tapeout.net/pod/" rel="noopener"><strong>Proof of Design mining</strong><span>tapeout.net/pod</span></a>
-          <a href="https://github.com/TapeOutProtocol" rel="noopener"><strong>GitHub organization</strong><span>github.com/TapeOutProtocol</span></a>
-          <a href="https://www.taperelay.com/" rel="noopener"><strong>TapeRelay</strong><span>taperelay.com</span></a>
-          <a href="https://tapetape.org" rel="noopener"><strong>TapeTape app</strong><span>tapetape.org</span></a>
-          <a href="https://x.com/TapeOutWorld" rel="noopener"><strong>Official X account</strong><span>x.com/TapeOutWorld</span></a>
-          <a href="https://x.com/Blonskr" rel="noopener"><strong>Founder X account</strong><span>x.com/Blonskr</span></a>
+          <a href="https://tapeout.net/" rel="noopener"><strong data-i18n="links.l1">Official site</strong><span>tapeout.net</span></a>
+          <a href="https://tapeout.net/TapeOut-Protocol.pdf" rel="noopener"><strong data-i18n="links.l2">Whitepaper / manifesto PDF</strong><span>tapeout.net/TapeOut-Protocol.pdf</span></a>
+          <a href="https://www.tapeout.net/pod/" rel="noopener"><strong data-i18n="links.l3">Proof of Design mining</strong><span>tapeout.net/pod</span></a>
+          <a href="https://github.com/TapeOutProtocol" rel="noopener"><strong data-i18n="links.l4">GitHub organization</strong><span>github.com/TapeOutProtocol</span></a>
+          <a href="https://www.taperelay.com/" rel="noopener"><strong data-i18n="links.l5">TapeRelay</strong><span>taperelay.com</span></a>
+          <a href="https://tapetape.org" rel="noopener"><strong data-i18n="links.l6">TapeTape app</strong><span>tapetape.org</span></a>
+          <a href="https://x.com/TapeOutWorld" rel="noopener"><strong data-i18n="links.l7">Official X account</strong><span>x.com/TapeOutWorld</span></a>
+          <a href="https://x.com/Blonskr" rel="noopener"><strong data-i18n="links.l8">Founder X account</strong><span>x.com/Blonskr</span></a>
         </div>
       </div>
     </section>
@@ -485,10 +441,14 @@
 
   <footer>
     <div class="wrap">
-      <p class="foot-main">Unofficial community guide by Sazid · Not financial advice · Always verify on tapeout.net</p>
-      <p>Facts on this page were compiled from public official and attributed sources. No live prices or unsourced figures are shown. If a detail is missing or uncertain, it is omitted rather than guessed.</p>
+      <p class="foot-main" data-i18n="foot.main">Unofficial community guide by Sazid · Not financial advice · Always verify on tapeout.net</p>
+      <p data-i18n="foot.p">Facts on this page were compiled from public official and attributed sources. Live figures are read from public nodes in your browser. No prices or unsourced figures are shown. If a detail is missing or uncertain, it is omitted rather than guessed.</p>
+      <p class="foot-art" data-i18n-html="foot.art">Intro artwork: NFT avatars from the TapeCode-Test1 collection on X Layer (contract 0x0e91460D6823C711643e650A9a4C0cc21DE41614), images via <a href="https://nft.taperelay.com/tct1/view/">nft.taperelay.com</a>. Not our art — it belongs to its creators and is shown here as an unofficial community tribute.</p>
     </div>
   </footer>
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
+  <script src="playground.js"></script>
+  <script src="onchain.js"></script>
 </body>
 </html>

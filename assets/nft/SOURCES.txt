@@ -1,0 +1,8 @@
+Intro artwork: real NFT avatars from the "TapeCode-Test1" (TCT1) ERC-721 collection on X Layer.
+Collection contract (X Layer): 0x0e91460D6823C711643e650A9a4C0cc21DE41614
+Metadata base (read on-chain via tokenURI): https://nft.taperelay.com/tct1/1ac12328e579f247b66594163f0fcd833d08c3d15304f4ea4c7237c5390ad1a8/<id>
+Original images (1000x1000 PNG, resized to 360px WebP here):
+  #1 https://nft.taperelay.com/tct1/img/8bc4959e32b51a842b96f00291eab62ed1976ca1bedf2ed07b044ffc821e3136.png
+  #2 https://nft.taperelay.com/tct1/img/57d2bf75874d3d8047722aa47e11cdbb30419ce326a5eb2ac7f504d3c25138fc.png
+  #7 https://nft.taperelay.com/tct1/img/6f8da8978601119c33ac0924715e4337ec9bad025fd5b8afecd3b5f1410db9fe.png
+Announced by @TapeOutWorld / @Blonskr (reveal Nov 24, 2026). Art belongs to its creators; shown here only as an unofficial community tribute. Not our art.
